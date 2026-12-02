@@ -15,11 +15,14 @@
    It hands back a jQuery Deferred, not a real Promise. Deferreds are
    promise-like — .then works, and so does await.
    ---------------------------------------------------------------------- */
+   
 
 function jqLoadTrails(url) {
    return $.getJSON(url)
-     .then(data => data || []);
-
+     .then(data => {
+       return data?.trails ?? [];
+     });
+   
 }
 
 
@@ -66,6 +69,14 @@ function jqDescribeError(jqXHR, textStatus) {
    ---------------------------------------------------------------------- */
 
 function jqRenderTrails(trails, $list) {
+   $list.empty();
+   for (const trail of trails) {
+     const $li = $("<li>").addClass("list-group-item");
+     $("<span>").addClass("fw-semibold").text(trail.name).appendTo($li);
+     $("<span>").addClass("text-body-secondary ms-2").text(`${trail.km} km · ${trail.rating}`).appendTo($li);
+     $list.append($li);
+   }
+   return $list;
 
 }
 
@@ -84,5 +95,6 @@ function jqRenderTrails(trails, $list) {
    ---------------------------------------------------------------------- */
 
 function jqExists(selector) {
+   return $(selector).length > 0;
 
 }
