@@ -17,6 +17,8 @@
    ---------------------------------------------------------------------- */
 
 function jqLoadTrails(url) {
+   return $.getJSON(url)
+     .then(data => data || []);
 
 }
 
@@ -35,6 +37,13 @@ function jqLoadTrails(url) {
    ---------------------------------------------------------------------- */
 
 function jqDescribeError(jqXHR, textStatus) {
+   if (jqXHR.status === 0) {
+     return "Could not reach the server. Check your connection.";
+   } else if (textStatus === "parsererror") {
+     return "The server sent something that was not JSON.";
+   } else {
+     return `Request failed: ${jqXHR.status} ${jqXHR.statusText}`;
+   }
 
 }
 
