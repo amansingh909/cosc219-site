@@ -57,3 +57,23 @@ function card(trail) {
    Test it against all four files by changing the url:
      data/trails.json  data/empty.json  data/nope.json  data/broken.json
 */
+function load(url) {
+  return withState(url, {
+    onLoading: () => show("loading"),
+    onLoaded: (trails) => {
+      const grid = panels.loaded;
+      grid.innerHTML = "";
+      for (const trail of trails) {
+        grid.appendChild(card(trail));
+      }
+      show("loaded");
+    },
+    onEmpty: () => show("empty"),
+    onError: (message) => {
+      document.getElementById("error-message").textContent = message;
+      show("error");
+    }
+  });
+}
+document.getElementById("load").addEventListener("click", () => load("data/trails.json"));
+  load("data/trails.json");

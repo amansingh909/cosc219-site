@@ -110,6 +110,7 @@ export async function withState(url, { onLoading, onLoaded, onEmpty, onError }) 
       return "empty";
     }
   } catch (err) {
+    console.error(err);
     onError(describeError(err));
     return "error";
   }
