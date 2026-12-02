@@ -99,5 +99,19 @@ export function describeError(err) {
    ---------------------------------------------------------------------- */
 
 export async function withState(url, { onLoading, onLoaded, onEmpty, onError }) {
+  onLoading();
+  try {
+    const trails = await loadTrails(url);
+    if (trails.length > 0) {
+      onLoaded(trails);
+      return "loaded";
+    } else {
+      onEmpty();
+      return "empty";
+    }
+  } catch (err) {
+    onError(describeError(err));
+    return "error";
+  }
 
 }
